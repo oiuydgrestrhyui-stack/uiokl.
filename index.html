@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Royal Move | نقل عفش فاخر - خبرة في الفخامة</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(0,0,0,0.98);
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #d4af37, #f5e7a3, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .logo span {
+            font-size: 0.7rem;
+            color: #d4af37;
+            display: block;
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 95vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7rem 1rem 4rem;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.4) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        .hero-content h1 span {
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212,175,55,0.5);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #eee;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero-buttons {
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .btn-gold {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 1rem 2.2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            border-radius: 50px;
+            margin: 0 0.5rem;
+        }
+        .btn-gold:hover {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212,175,55,0.3);
+        }
+        .btn-solid {
+            background: #d4af37;
+            border: none;
+            color: #000;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 6%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            font-weight: 800;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #d4af37;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.1), transparent);
+            transition: 0.6s;
+        }
+        .service-card:hover::before {
+            left: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 35px rgba(212,175,55,0.2);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .service-card p {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* Features / Why Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .feature-card {
+            background: rgba(17,17,17,0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 18px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            border-color: #d4af37;
+            transform: scale(1.02);
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 0.8rem;
+        }
+        .feature-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, #0f0f0f, #030303);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+            gap: 2rem;
+            padding: 3rem 6%;
+        }
+        .stat-item {
+            position: relative;
+        }
+        .stat-item h2 {
+            font-size: 2.8rem;
+            color: #d4af37;
+            font-weight: 900;
+        }
+        .stat-item p {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* About */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .about-text p {
+            line-height: 1.8;
+            color: #ccc;
+            font-size: 1rem;
+        }
+        .about-img {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            transition: 0.5s;
+        }
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Testimonials */
+        .testimonials-slider {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 0 2rem;
+        }
+        .testimonial-card {
+            min-width: 320px;
+            background: linear-gradient(145deg, #111, #0e0e0e);
+            padding: 1.8rem;
+            border-radius: 20px;
+            scroll-snap-align: start;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+        }
+        .testimonial-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+        .testimonial-card i {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .testimonial-card p {
+            font-size: 0.95rem;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+        .stars {
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+        .contact-info {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #2a2a2a;
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .contact-info p {
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .contact-info i {
+            color: #d4af37;
+            width: 30px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 2.5rem 6%;
+            border-top: 1px solid #d4af37;
+            text-align: center;
+        }
+        footer .logo {
+            margin-bottom: 0.8rem;
+            display: inline-block;
+            font-size: 1.8rem;
+        }
+        footer p {
+            font-size: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        .social-links a {
+            color: #fff;
+            margin: 0 0.8rem;
+            font-size: 1.3rem;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .social-links a:hover {
+            color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #000;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.4s;
+                gap: 2rem;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .btn-gold {
+                padding: 0.7rem 1.3rem;
+                font-size: 0.85rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .service-card i {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="logo">ROYAL <span>MOVE | الفخامة في النقل</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#features">مميزاتنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#testimonials">آراء</a></li>
+        <li><a href="#contact">اتصل</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>نقل عفش <span></span></h1>
+            <p>خبراء في النقل الفاخر - تغليف احترافي - أسطول حديث - خدمة VIP</p>
+            <div class="hero-buttons">
+                <button class="btn-gold btn-solid" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">طلب عرض سعر فوري</button>
+                <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">اكتشف خدماتنا</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title" data-aos="fade-up">خدماتنا الفاخرة</h2>
+        <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <h2 class="section-title" data-aos="fade-up">لماذا Royal Move؟</h2>
+        <div class="features-grid" id="featuresGrid"></div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-item" data-aos="zoom-in"><h2>2500+</h2><p>عميل سعيد</p></div>
+        <div class="stat-item" data-aos="zoom-in"><h2>18+</h2><p>سنة خبرة</p></div>
+        <div class="stat-item" data-aos="zoom-in"><h2>99%</h2><p>رضا العملاء</p></div>
+        <div class="stat-item" data-aos="zoom-in"><h2>24/7</h2><p>دعم VIP</p></div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-text" data-aos="fade-right">
+                <h2>نحن <span style="color:#d4af37;">Royal Move</span> <i class="fas fa-crown" style="color:#d4af37;"></i></h2>
+                <p>نقدم أرقى خدمات نقل وتغليف العفش بلمسة ملكية. نمتلك أحدث المعدات وفريق متخصص لضمان وصول أثاثكم بأمان وفخامة. نتعامل مع كل قطعة كأنها تحفة فنية، مع تغليف مضاعف وعربات مجهزة ونظام تتبع ذكي. خدمة VIP متاحة لكبار العملاء.</p>
+                <button class="btn-gold btn-solid" style="margin-top: 1.5rem; padding: 0.8rem 2rem;">تعرف علينا أكثر</button>
+            </div>
+            <div class="about-img" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1600320254374-f2d1e4cf2c4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=764&q=80" alt="نقل عفش فاخر">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <h2 class="section-title" data-aos="fade-up">آراء عملاء النخبة</h2>
+        <div class="testimonials-slider" id="testimonialsContainer"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title" data-aos="fade-up">طلب خدمة فاخرة</h2>
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-right">
+                <h3>معلومات التواصل</h3>
+                <p><i class="fas fa-map-marker-alt"></i> الرياض - طريق الملك فهد - برج رويال</p>
+                <p><i class="fas fa-phone-alt"></i> +966 5 1234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@royalmove.sa</p>
+                <div class="social-links" style="margin-top: 1.5rem;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-snapchat"></i></a>
+                </div>
+            </div>
+            <div class="contact-form" data-aos="fade-left">
+                <form id="contactForm">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="tel" placeholder="رقم الجوال" required>
+                    <input type="text" placeholder="المنطقة / الحي">
+                    <textarea rows="3" placeholder="تفاصيل الطلب (نوع الأثاث - عدد الغرف - ملاحظات خاصة)"></textarea>
+                    <button type="submit" class="btn-gold btn-solid">اطلب عرض سعر مجاني <i class="fas fa-arrow-left"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="logo">ROYAL <span>MOVE</span></div>
+    <p>© 2026 Royal Move - نقل فاخر بلمسة ملكية | جميع الحقوق محفوظة</p>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: false,
+        offset: 100,
+        easing: 'ease-in-out'
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if(window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Services Data
+    const servicesData = [
+        { icon: "fas fa-truck-ramp-box", title: "نقل العفش", desc: "عربات مغلقة ومكيفة بنظام تعليق هوائي" },
+        { icon: "fas fa-box-open", title: "تغليف فاخر", desc: "مواد ألمانية عالية الجودة" },
+        { icon: "fas fa-couch", title: "فك وتركيب", desc: "فريق متخصص مدرب على أعلى مستوى" },
+        { icon: "fas fa-warehouse", title: "تخزين آمن", desc: "مستودعات محكمة بمراقبة 24 ساعة" },
+        { icon: "fas fa-hand-sparkles", title: "تنظيف شامل", desc: "بعد النقل مباشرة بخبراء تنظيف" },
+        { icon: "fas fa-gem", title: "خدمة VIP", desc: "لكبار الشخصيات وعملاء النخبة" }
+    ];
+
+    function loadServices() {
+        const container = document.getElementById('servicesGrid');
+        servicesData.forEach((service, index) => {
+            const card = document.createElement('div');
+            card.className = 'service-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', index * 100);
+            card.innerHTML = `
+                <i class="${service.icon}"></i>
+                <h3>${service.title}</h3>
+                <p>${service.desc}</p>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Features Data
+    const featuresData = [
+        { icon: "fas fa-shield-alt", title: "تأمين شامل حتى 500,000 ريال" },
+        { icon: "fas fa-clock", title: "دقة في المواعيد - التزام كامل" },
+        { icon: "fas fa-truck-moving", title: "أسطول حديث ومجهز بالكامل" },
+        { icon: "fas fa-chart-line", title: "نظام تتبع ذكي للممتلكات" },
+        { icon: "fas fa-headset", title: "دعم عملاء VIP 24/7" },
+        { icon: "fas fa-hand-holding-heart", title: "تعامل راقٍ ومهني" }
+    ];
+
+    function loadFeatures() {
+        const container = document.getElementById('featuresGrid');
+        featuresData.forEach((feature, index) => {
+            const card = document.createElement('div');
+            card.className = 'feature-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', index * 80);
+            card.innerHTML = `
+                <i class="${feature.icon}"></i>
+                <h4>${feature.title}</h4>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Testimonials Data
+    const testimonialsData = [
+        { name: "أ. عبدالله القحطاني", text: "خدمة راقية ومتميزة.. تعاملوا مع أثاثي كأنه أثاث قصر. أنصح وبشدة وبكل ثقة.", stars: 5 },
+        { name: "د. نورة الشمري", text: "وصل الأثاث بحالة ممتازة والتغليف كان احترافياً جداً. شكراً Royal Move على الاحترافية.", stars: 5 },
+        { name: "م. فيصل الحربي", text: "أفضل شركة نقل عفش تعاملت معها على الإطلاق. دقة في المواعيد وأسعار شفافة.", stars: 5 },
+        { name: "هند الزهراني", text: "فريق محترم ومهني جداً.. أوصلوا الأغراض لطابق 15 بكل احترافية وسلاسة.", stars: 5 },
+        { name: "خالد المالكي", text: "خدمة VIP تستحق كل ريال. أنصح الجميع بتجربة Royal Move.", stars: 5 }
+    ];
+
+    function loadTestimonials() {
+        const container = document.getElementById('testimonialsContainer');
+        testimonialsData.forEach((t, index) => {
+            const card = document.createElement('div');
+            card.className = 'testimonial-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', index * 100);
+            card.innerHTML = `
+                <i class="fas fa-quote-right"></i>
+                <p>"${t.text}"</p>
+                <div class="stars">★★★★★</div>
+                <h4 style="margin-top: 1rem; font-size:1rem;">- ${t.name}</h4>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✓ شكراً لتواصلك مع Royal Move! سيتم التواصل معك خلال ساعة لتقديم عرض سعر فاخر.');
+            this.reset();
+        });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Active link highlight
+    window.addEventListener('scroll', () => {
+        let sections = document.querySelectorAll('section');
+        let scrollPos = window.scrollY + 150;
+        sections.forEach(section => {
+            if(scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                let id = section.getAttribute('id');
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === '#'+id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    });
+
+    loadServices();
+    loadFeatures();
+    loadTestimonials();
+</script>
+</body>
+</html>
